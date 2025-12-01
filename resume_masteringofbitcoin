@@ -1,0 +1,54 @@
+1. Arquitetura Fundamental do Bitcoin O livro apresenta o Bitcoin como um sistema monetário totalmente descentralizado, apoiado em quatro pilares:
+  * Criptografia assimétrica baseada em ECC (secp256k1)
+  * Comunicação via rede peer-to-peer
+  * Prova de Trabalho (PoW) como mecanismo de consenso
+  * Blockchain como registro distribuído A ideia central é que o consenso é alcançado sem necessidade de confiança, já que cada full node valida tudo de forma independente.
+2. Chaves, Endereços e Carteiras A obra explica como são geradas chaves privadas de 256 bits e como delas se deriva a chave pública através de ECC. A partir disso, são formados os endereços (P2PKH, P2SH, Bech32). Também é detalhado o uso de Base58Check. Sobre carteiras, são apresentados:
+  * HD Wallets (BIP32/33/44)
+  * Seeds BIP39 com frases mnemônicas
+  * Derivações hierárquicas (xpub e xpriv) Há também alertas sobre baixa entropia, reutilização de endereços e proteção de chaves offline.
+3. Transações e o Modelo UTXO Transações são o elemento central do Bitcoin. O livro mostra que:
+  * Inputs consomem UTXOs existentes
+  * Outputs criam novos UTXOs
+  * Change outputs funcionam como “troco”
+  * O mercado de taxas define prioridade, incluindo uso de RBF
+  * SegWit resolveu problemas de maleabilidade A parte de scripts também é explicada: linguagem baseada em pilha, não Turing-completa, e tipos comuns como P2PKH, P2SH, P2WPKH e P2WSH. Assinaturas começam em ECDSA e evoluem para Schnorr no Taproot.
+4. Rede P2P e Protocolo de Comunicação Uma grande parte do livro aprofunda como os nodes se comunicam. São descritas mensagens como:
+  * inv, getdata, tx (propagação de transações)
+  * headers, block, getblocks (sincronização)
+  * addr (descoberta de peers) Além disso, fala-se de mecanismos para evitar flooding e duplicações. São apresentados diferentes tipos de nodes: full, SPV, miners e archival. SPV recebe destaque, com explicação sobre uso apenas de block headers e Merkle proofs.
+5. Internals da Blockchain A obra detalha a estrutura de um bloco (version, prevhash, merkleroot, timestamp, bits, nonce), como a árvore de Merkle é construída e as regras de validação. Também explica como ocorrem reorganizações da cadeia (reorgs), forks e por que a cadeia com mais trabalho acumulado é considerada válida.
+6. Mineração e Prova de Trabalho O processo de mineração é descrito em profundidade:
+  * Hash SHA-256 duplo
+  * Target, bits e dificuldade
+  * Reajuste a cada 2016 blocos
+  * Incentivos: block subsidy e taxas
+  * Halvings a cada 210 mil blocos
+  * Pool mining e protocolos utilizados Também são discutidos ataques como 51%, selfish mining e eclipse attacks. A mineração é apresentada como a base da segurança energética do sistema.
+7. Segurança, Práticas Recomendadas e Ameaças São abordados temas como segurança de seeds e carteiras, ataques de replay, maleabilidade, timing e eclipse. O livro comenta a centralização de pools e dá orientações sobre uso de hardware wallets. O princípio recorrente é: "Don't trust — verify".
+8. Programabilidade com Scripts Há exemplos práticos de uso de scripts, incluindo:
+  * Multisig (2-of-3, 3-of-5)
+  * Timelocks (CLTV, CSV)
+  * Escrow
+  * Atomic swaps
+  * P2SH encapsulando lógica complexa Também mostra como SegWit e Taproot ampliaram a eficiência dos contratos on-chain.
+9. SegWit, Taproot e Avanços Modernos A parte sobre evolução do protocolo explica: SegWit
+  * Correção da maleabilidade
+  * Assinaturas movidas para o witness
+  * Redução do peso das transações
+  * Base para Lightning Taproot
+  * Assinaturas Schnorr
+  * Scripts mais privados e eficientes
+  * Melhoria de multisig e contratos O foco é privacidade, eficiência e simplicidade on-chain.
+10. Lightning Network (LN) Mesmo de forma introdutória, o livro descreve:
+  * Canais de pagamento bidirecionais
+  * HTLCs
+  * Roteamento multi-hop
+  * Operação off-chain
+  * Pagamentos time-locked e atomic swaps como forma de segurança
+11. Desenvolvimento no Ecossistema Bitcoin Nos capítulos finais, há instruções práticas:
+  * Como compilar o Bitcoin Core
+  * Uso da interface RPC (bitcoind, bitcoin-cli)
+  * Criação de transações raw
+  * Execução de nodes e scripts
+  * Ferramentas como libs bitcoin, pybitcoin e bitcoinjs Também é explicado como funcionam as BIPs e o processo formal de propostas de melhoria.
